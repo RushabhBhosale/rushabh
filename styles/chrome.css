@@ -439,7 +439,11 @@ html[data-loader="on"] body { overflow: hidden; }
 .footer__marquee {
   --mc: var(--fg);
   display: block;
-  margin: 0 calc(var(--gutter) * -1);
+  /* overflow crops the strip sideways; at line-height 0.84 the same box sat only ~0.08em
+     under the baseline, so some renderers cut the glyph bottoms. Equal padding and
+     negative margin give the clip room above and below without moving anything. */
+  margin: -0.14em calc(var(--gutter) * -1);
+  padding: 0.14em 0;
   overflow: hidden;
   color: var(--mc);
   font-size: clamp(96px, 18vw, 340px);
