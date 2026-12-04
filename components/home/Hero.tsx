@@ -84,7 +84,7 @@ export default function Hero() {
     });
 
     // Glyphs shrink as the pointer passes over them (a static font, so scale stands in
-    // for the old weight change). Fine pointers only, and never with reduced motion.
+    // for the old weight change) and the words narrow with them. Fine pointers only, and never with reduced motion.
     const glyphEls = el.querySelectorAll<HTMLElement>(".hero__glyph");
     const nameEl = name.current;
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -93,10 +93,14 @@ export default function Hero() {
         const r = g.getBoundingClientRect();
         const d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
         const t = gsap.utils.clamp(0, 1, d / (r.height * 1.4));
-        gsap.to(g, { scale: 0.74 + 0.26 * t, duration: 0.6, ease: "power3.out", overwrite: "auto" });
+        const k = 0.82 + 0.18 * t;
+        // Give back the width the glyph loses, as the old weight change did: the word
+        // narrows and the portrait beside BHOSALE stretches into the space.
+        gsap.to(g, { scale: k, marginRight: -(1 - k) * g.offsetWidth, duration: 0.6, ease: "power3.out", overwrite: "auto" });
       });
     };
-    const onLeave = () => gsap.to(glyphEls, { scale: 1, duration: 0.9, ease: "power3.out", overwrite: "auto" });
+    const onLeave = () =>
+      gsap.to(glyphEls, { scale: 1, marginRight: 0, duration: 0.9, ease: "power3.out", overwrite: "auto" });
     if (fine && !reduce && nameEl) {
       nameEl.addEventListener("pointermove", onMove);
       nameEl.addEventListener("pointerleave", onLeave);
