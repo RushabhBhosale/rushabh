@@ -10,6 +10,14 @@ import { prefersReducedMotion, scrollToTarget, whenReady } from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
+// SH and HO stay in one text run each so the font's discretionary joins form.
+const glyphs = (groups: string[]) =>
+  groups.map((g, i) => (
+    <span className="hero__glyph" key={i}>
+      {g}
+    </span>
+  ));
+
 /* Staggered editorial name: RUSHABH sits left with the intro beside it, BHOSALE sits
    right with a portrait slot in front. On phones both lines run full width and the
    portrait moves above them. */
@@ -73,9 +81,31 @@ export default function Hero() {
       }, el);
     });
 
+    // Glyphs shrink as the pointer passes over them (a static font, so scale stands in
+    // for the old weight change). Fine pointers only, and never with reduced motion.
+    const glyphEls = el.querySelectorAll<HTMLElement>(".hero__glyph");
+    const nameEl = name.current;
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const onMove = (e: PointerEvent) => {
+      glyphEls.forEach((g) => {
+        const r = g.getBoundingClientRect();
+        const d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+        const t = gsap.utils.clamp(0, 1, d / (r.height * 1.4));
+        gsap.to(g, { scale: 0.74 + 0.26 * t, duration: 0.6, ease: "power3.out", overwrite: "auto" });
+      });
+    };
+    const onLeave = () => gsap.to(glyphEls, { scale: 1, duration: 0.9, ease: "power3.out", overwrite: "auto" });
+    if (fine && !reduce && nameEl) {
+      nameEl.addEventListener("pointermove", onMove);
+      nameEl.addEventListener("pointerleave", onLeave);
+    }
+
     return () => {
       cancel();
       ctx?.revert();
+      nameEl?.removeEventListener("pointermove", onMove);
+      nameEl?.removeEventListener("pointerleave", onLeave);
+      gsap.killTweensOf(glyphEls);
     };
   }, []);
 
@@ -98,13 +128,13 @@ export default function Hero() {
           <div className="hero__block">
             <h1 className="hero__name display" id="hero-name" ref={name} aria-label="Rushabh Bhosale">
               <span className="hero__line hero__line--1" aria-hidden="true">
-                <span className="hero__word">Rushabh</span>
+                <span className="hero__word">{glyphs(["R", "u", "sh", "a", "b", "h"])}</span>
               </span>
               <span className="hero__line hero__line--2" aria-hidden="true">
                 <span className="hero__portrait">
                   <Image src="/me.png" alt="" fill priority sizes="(max-width: 860px) 0px, 22vw" />
                 </span>
-                <span className="hero__word">Bhosale</span>
+                <span className="hero__word">{glyphs(["B", "ho", "s", "a", "l", "e"])}</span>
               </span>
             </h1>
 

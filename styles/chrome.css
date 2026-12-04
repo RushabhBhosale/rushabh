@@ -180,6 +180,9 @@
   letter-spacing: -0.01em;
   transition: transform 0.5s var(--ease-out);
 }
+/* Geist's 14px box is 18px tall, taller than the shared 1.25 roller line, so the roller
+   mask cut the glyph bottoms. Give this roller room for the full glyph box. */
+.nav__cta .roll { line-height: 20px; }
 .nav__cta:hover { transform: scale(1.04); }
 .nav__cta-dot {
   width: 6px;

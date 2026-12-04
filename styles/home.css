@@ -71,6 +71,12 @@
   will-change: transform;
 }
 html.js-anim .hero .hero__word { transform: translateY(110%); }
+/* Glyph groups keep SH / HO in one run each so the joins survive; they shrink near the
+   pointer with a transform, so the line width never changes. */
+.hero__glyph {
+  display: inline-block;
+  transform-origin: 50% 100%;
+}
 html.js-anim [data-hero-fade] { opacity: 0; }
 
 .hero__portrait {
