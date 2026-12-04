@@ -89,6 +89,7 @@ html.js-anim [data-hero-fade] { opacity: 0; }
   border-radius: 0.06em;
   background: var(--bg-2);
 }
+.hero__portrait-drift { position: absolute; inset: 0; display: block; }
 .hero__portrait img {
   object-fit: cover;
   object-position: 50% 22%;

@@ -76,7 +76,9 @@ export default function Hero() {
         const scroll = { trigger: el, start: "top top", end: "bottom top", scrub: true };
         gsap.to(".hero__line--1", { xPercent: -10, ease: "none", scrollTrigger: scroll });
         gsap.to(".hero__line--2", { xPercent: 8, ease: "none", scrollTrigger: scroll });
-        gsap.to(".hero__portrait img", { yPercent: 18, scale: 1.15, ease: "none", scrollTrigger: scroll });
+        // Parallax runs on a wrapper: the entrance owns the image's scale, so the two
+        // never write the same transform (that clash made the portrait pop on scroll).
+        gsap.to(".hero__portrait-drift", { yPercent: 18, scale: 1.15, ease: "none", scrollTrigger: scroll });
         gsap.to(".hero__inner", { opacity: 0.15, ease: "none", scrollTrigger: { ...scroll, start: "30% top" } });
       }, el);
     });
@@ -132,7 +134,9 @@ export default function Hero() {
               </span>
               <span className="hero__line hero__line--2" aria-hidden="true">
                 <span className="hero__portrait">
-                  <Image src="/me.png" alt="" fill priority sizes="(max-width: 860px) 0px, 22vw" />
+                  <span className="hero__portrait-drift">
+                    <Image src="/me.png" alt="" fill priority sizes="(max-width: 860px) 0px, 22vw" />
+                  </span>
                 </span>
                 <span className="hero__word">{glyphs(["B", "ho", "s", "a", "l", "e"])}</span>
               </span>
