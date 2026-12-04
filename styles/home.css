@@ -71,12 +71,6 @@
   will-change: transform;
 }
 html.js-anim .hero .hero__word { transform: translateY(110%); }
-/* Glyph groups keep SH / HO in one run each so the joins survive. Near the pointer they
-   shrink from their left foot and hand back width, so the portrait stretches. */
-.hero__glyph {
-  display: inline-block;
-  transform-origin: 0% 100%;
-}
 html.js-anim [data-hero-fade] { opacity: 0; }
 
 .hero__portrait {
