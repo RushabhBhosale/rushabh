@@ -13,7 +13,9 @@ export default function SmoothScroll() {
     window.__rbBooted = true;
     if (prefersReducedMotion()) return;
 
-    const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 1, touchMultiplier: 1.4 });
+    // lerp 0.16: wheel/trackpad scroll settles ~0.33s after input instead of ~0.75s at 0.09,
+    // with no overshoot. Touch stays native (syncTouch is off).
+    const lenis = new Lenis({ lerp: 0.16, wheelMultiplier: 1, touchMultiplier: 1.4 });
     window.__lenis = lenis;
     lenis.on("scroll", ScrollTrigger.update);
 
