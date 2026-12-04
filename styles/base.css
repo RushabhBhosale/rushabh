@@ -2,6 +2,14 @@
    Index — design tokens & primitives
    ───────────────────────────────────────────── */
 
+@font-face {
+  font-family: "RB Embedded Display";
+  src: url("/fonts/RB-Embedded-Display-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 750;
+  font-display: swap;
+}
+
 :root {
   --bg: #0d0d0c;
   --bg-2: #161615;
@@ -10,7 +18,9 @@
   --dim: #8b8882;
   --faint: #55534f;
   --line: rgb(237 235 230 / 0.14);
-  --signal: #ff5b24;
+  --signal: #b8d989;
+  --signal-rgb: 184 217 137;
+  --signal-ink: #0d0d0c;
   --poster-fg: #edebe6;
   --glass: rgb(13 13 12 / 0.72);
 
@@ -36,7 +46,9 @@ html[data-theme="light"] {
   --dim: #6b6862;
   --faint: #a8a49c;
   --line: rgb(18 18 17 / 0.13);
-  --signal: #f04a12;
+  --signal: #3d6a1f;
+  --signal-rgb: 61 106 31;
+  --signal-ink: #eeece6;
   --glass: rgb(238 236 230 / 0.74);
   color-scheme: light;
 }
@@ -176,13 +188,13 @@ button {
   flex: none;
   border-radius: 50%;
   background: var(--signal);
-  box-shadow: 0 0 0 0 rgb(255 91 36 / 0.6);
+  box-shadow: 0 0 0 0 rgb(var(--signal-rgb) / 0.6);
   animation: pulse 2.2s var(--ease-out) infinite;
 }
 
 @keyframes pulse {
-  70% { box-shadow: 0 0 0 8px rgb(255 91 36 / 0); }
-  100% { box-shadow: 0 0 0 0 rgb(255 91 36 / 0); }
+  70% { box-shadow: 0 0 0 8px rgb(var(--signal-rgb) / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(var(--signal-rgb) / 0); }
 }
 
 /* Roll-over text: the label slides up and an identical copy follows it in. */

@@ -36,7 +36,7 @@
   --card-foreground: #edebe6;
   --popover: #161615;
   --popover-foreground: #edebe6;
-  --primary: #ff5b24;
+  --primary: #b8d989;
   --primary-foreground: #0d0d0c;
   --secondary: #1f1f1d;
   --secondary-foreground: #edebe6;
@@ -52,6 +52,7 @@
 }
 
 html[data-theme="light"] {
+  --primary: #3d6a1f;
   --background: #eeece6;
   --foreground: #121211;
   --card: #e3e0d9;

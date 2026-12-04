@@ -76,7 +76,7 @@
   transition: background 0.4s, color 0.4s, transform 0.8s var(--ease-out);
 }
 .nav__mark span { display: inline-block; transition: transform 0.6s var(--ease-out); }
-.nav__brand:hover .nav__mark { background: var(--signal); color: #0d0d0c; transform: rotate(-8deg); }
+.nav__brand:hover .nav__mark { background: var(--signal); color: var(--signal-ink); transform: rotate(-8deg); }
 .nav__brand:hover .nav__mark span:first-child { transform: translateY(-2px); }
 .nav__brand:hover .nav__mark span:last-child { transform: translateY(2px); }
 
@@ -174,7 +174,7 @@
   padding: 0 16px 0 18px;
   border-radius: 999px;
   background: var(--signal);
-  color: #0d0d0c;
+  color: var(--signal-ink);
   font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -532,7 +532,7 @@ body:has(.contact) :is(.footer__marquee, .footer__actions) { display: none; }
     font-size: 16px;
     font-weight: 500;
   }
-  .footer__btn--primary { border-color: var(--signal); background: var(--signal); color: #0d0d0c; }
+  .footer__btn--primary { border-color: var(--signal); background: var(--signal); color: var(--signal-ink); }
 
   .footer__grid {
     grid-template-columns: 1fr 1fr;

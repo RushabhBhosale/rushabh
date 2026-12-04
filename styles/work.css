@@ -493,7 +493,7 @@
   line-height: 0.9;
   text-transform: uppercase;
 }
-.strip__card--more:hover .strip__more { border-color: var(--signal); background: var(--signal); color: #0d0d0c; }
+.strip__card--more:hover .strip__more { border-color: var(--signal); background: var(--signal); color: var(--signal-ink); }
 
 /* Touch screens: a native swipeable row. */
 @media (hover: none), (pointer: coarse) {
@@ -614,7 +614,7 @@
 }
 .cs__link:hover { border-color: var(--fg); }
 .cs__link--primary { border-color: var(--fg); background: var(--fg); color: var(--bg); }
-.cs__link--primary:hover { border-color: var(--signal); background: var(--signal); color: #0d0d0c; }
+.cs__link--primary:hover { border-color: var(--signal); background: var(--signal); color: var(--signal-ink); }
 
 .cs__media { display: grid; align-content: start; gap: var(--gutter); }
 .cs__figure {

@@ -59,14 +59,18 @@
   width: 100%;
   margin-top: 0.02em;
 }
-.hero__word { display: inline-block; }
-.ch {
-  --wght: 800;
+/* RB Embedded Display: one static weight. Each word stays one uninterrupted text run
+   so the discretionary SH / HO joins can form. */
+.hero__word {
   display: inline-block;
-  font-variation-settings: "wdth" 62, "wght" var(--wght);
+  font-family: "RB Embedded Display", var(--f-display);
+  font-weight: 750;
+  font-synthesis: none;
+  font-variant-ligatures: discretionary-ligatures;
+  font-feature-settings: "dlig" 1;
   will-change: transform;
 }
-html.js-anim .hero .ch { transform: translateY(110%); }
+html.js-anim .hero .hero__word { transform: translateY(110%); }
 html.js-anim [data-hero-fade] { opacity: 0; }
 
 .hero__portrait {
