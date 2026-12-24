@@ -1,130 +1,20 @@
-import { EMAIL, PHONE } from "./site";
-import { offerFor, products } from "../utils/pricing";
+import type { Metadata } from "next";
+import { contact, intro, services, site } from "./content";
 
-export const SITE_URL = "https://rushabh-dev.vercel.app";
-export const PERSON_ID = `${SITE_URL}/#person`;
-export const BUSINESS_ID = `${SITE_URL}/#service`;
-export const WEBSITE_ID = `${SITE_URL}/#website`;
+/** Search engines may only list the site on its real address, never a preview. */
+export const live = process.env.VERCEL_ENV === "production";
 
-export const PROFILES = [
-  "https://github.com/RushabhBhosale",
-  "https://www.linkedin.com/in/rushabh-bhosale-software-developer/",
-  "https://stackoverflow.com/users/20900638/rushabh-bhosale",
-];
+/** Title, description, one canonical address and a share picture for every page. */
+export function meta({ title, description, path, type = "website", date, updated }: { title: string; description: string; path: string; type?: "website" | "article"; date?: string; updated?: string }): Metadata {
+  const url = path === "/" ? site : site + path, image = { url: `${site}/og${path === "/" ? "/home" : path}`, width: 1200, height: 630, alt: title };
+  return {
+    title, description, alternates: { canonical: url }, twitter: { card: "summary_large_image", title, description, images: [image.url] },
+    openGraph: { title, description, url, siteName: "RushabhBuilds", locale: "en_IN", images: [image], ...(type === "article" ? { type, publishedTime: date, modifiedTime: updated ?? date, authors: ["Rushabh Bhosale"] } : { type }) },
+  };
+}
 
-/** Places Rushabh actively takes work from. Used for areaServed and the hire pages. */
-export const AREAS_SERVED = [
-  { "@type": "City", name: "Navi Mumbai" },
-  { "@type": "City", name: "Mumbai" },
-  { "@type": "City", name: "Thane" },
-  { "@type": "AdministrativeArea", name: "Maharashtra" },
-  { "@type": "Country", name: "India" },
-];
-
-export const SKILLS = [
-  "React",
-  "Next.js",
-  "TypeScript",
-  "JavaScript",
-  "Node.js",
-  "Express.js",
-  "MongoDB",
-  "React Native",
-  "Ionic",
-  "Angular",
-  "Tailwind CSS",
-  "REST APIs",
-  "n8n automation",
-  "Technical SEO",
-  "Full Stack Development",
-];
-
-export const abs = (path: string) => `${SITE_URL}${path === "/" ? "" : path}`;
-
-/** Person entity: the one fact every other page points back to. */
-export const personNode = {
-  "@type": "Person",
-  "@id": PERSON_ID,
-  name: "Rushabh Bhosale",
-  givenName: "Rushabh",
-  familyName: "Bhosale",
-  url: SITE_URL,
-  image: `${SITE_URL}/me.png`,
-  email: `mailto:${EMAIL}`,
-  telephone: PHONE,
-  jobTitle: "Full Stack Software Developer",
-  description:
-    "Freelance full stack software developer in Navi Mumbai, India. Builds web apps, mobile apps and automations with React, Next.js, React Native, Node.js and TypeScript.",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Navi Mumbai",
-    addressRegion: "Maharashtra",
-    addressCountry: "IN",
-  },
-  homeLocation: { "@type": "Place", name: "Navi Mumbai, Maharashtra, India" },
-  workLocation: { "@type": "Place", name: "Navi Mumbai, Maharashtra, India" },
-  worksFor: { "@type": "Organization", name: "Peracto Infotech" },
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: "Guru Nanak Khalsa College of Arts, Science & Commerce",
-  },
-  knowsAbout: SKILLS,
-  knowsLanguage: ["en", "hi", "mr"],
-  sameAs: PROFILES,
-};
-
-/** The freelance practice, so "hire a developer in Navi Mumbai" has an entity to match. */
-export const serviceNode = {
-  "@type": "ProfessionalService",
-  "@id": BUSINESS_ID,
-  name: "Rushabh Bhosale — Freelance Software Developer",
-  url: SITE_URL,
-  image: `${SITE_URL}/me.png`,
-  description:
-    "Independent software developer in Navi Mumbai building websites, web applications, mobile apps and workflow automations for startups and businesses across Mumbai and India.",
-  telephone: PHONE,
-  email: EMAIL,
-  priceRange: "₹2,999+",
-  currenciesAccepted: "INR",
-  paymentAccepted: "UPI, Bank transfer",
-  address: personNode.address,
-  areaServed: AREAS_SERVED,
-  founder: { "@id": PERSON_ID },
-  employee: { "@id": PERSON_ID },
-  sameAs: PROFILES,
-  knowsAbout: SKILLS,
-  availableLanguage: ["English", "Hindi", "Marathi"],
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Software development services and starting prices",
-    itemListElement: products.map((p) => ({
-      ...offerFor(p, `${SITE_URL}/hire/${p.page}`),
-      itemOffered: { "@type": "Service", name: p.name, description: p.short },
-    })),
-  },
-};
-
-export const websiteNode = {
-  "@type": "WebSite",
-  "@id": WEBSITE_ID,
-  url: SITE_URL,
-  name: "Rushabh Bhosale — Software Developer, Navi Mumbai",
-  inLanguage: "en-IN",
-  publisher: { "@id": PERSON_ID },
-};
-
-export const breadcrumb = (items: { name: string; path: string }[]) => ({
-  "@type": "BreadcrumbList",
-  itemListElement: items.map((it, i) => ({
-    "@type": "ListItem",
-    position: i + 1,
-    name: it.name,
-    item: abs(it.path),
-  })),
-});
-
-export const jsonLd = (nodes: object | object[]) =>
-  JSON.stringify({ "@context": "https://schema.org", "@graph": Array.isArray(nodes) ? nodes : [nodes] }).replace(
-    /</g,
-    "\\u003c",
-  );
+export const me = { "@id": `${site}/#rushabh` };
+export const person = { "@type": "Person", "@id": me["@id"], name: "Rushabh Bhosale", alternateName: "RushabhBuilds", url: site, image: `${site}/me.webp`, jobTitle: "Freelance Software Developer", description: intro, email: `mailto:${contact.email}`, telephone: contact.phone.replaceAll(" ", ""), knowsLanguage: ["en", "hi", "mr"], sameAs: [contact.github, contact.linkedin], makesOffer: services.map((s) => ({ "@type": "Offer", itemOffered: { "@id": `${site}/services/${s.slug}#service` } })) };
+export const website = { "@type": "WebSite", "@id": `${site}/#website`, url: site, name: "RushabhBuilds", inLanguage: "en-IN", publisher: me };
+export const faqPage = (path: string, list: { q: string; a: string }[]) => ({ "@type": "FAQPage", "@id": `${site}${path}#questions`, mainEntity: list.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });
+export const trail = (steps: [string, string][]) => ({ "@type": "BreadcrumbList", itemListElement: [["Home", "/"], ...steps].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: path === "/" ? site : site + path })) });
