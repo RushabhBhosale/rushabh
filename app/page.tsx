@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { frames } from "@/components/Frames";
+import { Cat } from "@/components/home/Cat";
 import { Compare } from "@/components/home/Compare";
 import { Layers } from "@/components/home/Layers";
 import { Line } from "@/components/home/Line";
@@ -30,10 +31,10 @@ export default function Page() {
             <div className="b-actions"><a className="b-btn" href="#work">View my work</a></div>
           </div>
           <div className="b-group">
-            <div className="is-ledge"><i /><Website /><Image className="is-shadow" src="/rushabh-shade.webp" alt="" width={500} height={500} unoptimized loading="eager" /></div>
+            <div className="is-ledge"><i /><Website /><Image className="is-shadow" src="/rushabh-suit-shade.webp" alt="" width={500} height={500} unoptimized loading="eager" /></div>
             <Image className="is-back" src="/work/healthnovo-1.webp" alt="Healthnovo, a healthcare app I worked on" width={640} height={1138} sizes="(min-width: 1000px) 14vw, 1px" loading="eager" />
-            <Image className="is-me" src="/rushabh-portrait.webp" alt="Rushabh Bhosale, smiling, with one arm resting on the top edge of a screen" width={1400} height={1400} sizes="(min-width: 1000px) 60vw, (min-width: 700px) 82vw, 1px" loading="eager" fetchPriority="high" />
-            <span className="is-card"><Image src="/me.webp" alt="Rushabh Bhosale, smiling by the water" width={1200} height={1200} sizes="(min-width: 700px) 1px, 90vw" loading="eager" fetchPriority="high" /></span>
+            <Image className="is-me" src="/rushabh-suit.webp" alt="Rushabh Bhosale in a navy suit, smiling, with one arm resting on the top edge of a screen" width={1254} height={1254} sizes="(min-width: 1000px) 60vw, (min-width: 700px) 82vw, 1px" loading="eager" fetchPriority="high" />
+            <span className="is-card"><Image src="/rushabh-suit-photo.webp" alt="Rushabh Bhosale in a navy suit, smiling by the water" width={1254} height={1254} sizes="(min-width: 700px) 1px, 90vw" loading="eager" fetchPriority="high" /></span>
             <Image className="is-phone" src="/work/wayfare.webp" alt="Wayfare, a travel planning app I built" width={640} height={1409} sizes="(min-width: 1000px) 14vw, (min-width: 700px) 26vw, 1px" loading="eager" />
           </div>
         </div></div>
@@ -76,6 +77,7 @@ export default function Page() {
           <div><h2 id="b-q">Common questions</h2><p>If yours is not here, <a href={contact.whatsapp} target="_blank" rel="noopener">ask me on WhatsApp</a>.</p></div>
           <div className="b-faq">{faq.map((q) => <details key={q.q}><summary>{q.q}</summary><p>{q.a}</p></details>)}</div>
         </section>
+      <Cat />
     </Shell>
   );
 }
