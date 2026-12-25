@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { frames } from "@/components/Frames";
-import { Cat } from "@/components/home/Cat";
+import { Cat } from "@/components/cat/Cat";
+import { homepage } from "@/components/cat/homepage";
 import { Compare } from "@/components/home/Compare";
 import { Layers } from "@/components/home/Layers";
 import { Line } from "@/components/home/Line";
@@ -77,7 +78,7 @@ export default function Page() {
           <div><h2 id="b-q">Common questions</h2><p>If yours is not here, <a href={contact.whatsapp} target="_blank" rel="noopener">ask me on WhatsApp</a>.</p></div>
           <div className="b-faq">{faq.map((q) => <details key={q.q}><summary>{q.q}</summary><p>{q.a}</p></details>)}</div>
         </section>
-      <Cat />
+      <Cat rules={homepage} />
     </Shell>
   );
 }

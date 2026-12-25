@@ -2,11 +2,13 @@
    Drawn on a field of 200 by 180 units, facing right, with the ground at 180 and the middle of the paws at 96. */
 export type Pose = number[];
 type P3 = [number, number, number]; /* x, y, thickness */
-type Parts = { spine: P3[]; tail: P3[]; hindA: P3[]; hindB: P3[]; foreA: P3[]; foreB: P3[]; head: [number, number, number]; ears?: number; lid?: number; tongue?: number; mouth?: number; wide?: number };
-const pose = (p: Parts): Pose => [...p.spine, ...p.tail, ...p.hindA, ...p.hindB, ...p.foreA, ...p.foreB, p.head].flat().concat(p.ears ?? 0, p.lid ?? 1, p.tongue ?? 0, 0, 0, 0, p.mouth ?? 0, 0, p.wide ?? 1);
+type Parts = { spine: P3[]; tail: P3[]; hindA: P3[]; hindB: P3[]; foreA: P3[]; foreB: P3[]; head: [number, number, number]; ears?: number; lid?: number; tongue?: number; mouth?: number; wide?: number; back?: number };
+const pose = (p: Parts): Pose => [...p.spine, ...p.tail, ...p.hindA, ...p.hindB, ...p.foreA, ...p.foreB, p.head].flat().concat(p.ears ?? 0, p.lid ?? 1, p.tongue ?? 0, 0, 0, 0, p.mouth ?? 0, 0, p.wide ?? 1, p.back ?? 0, 0, 0, 1, 1);
 /* Where things are in that list */
-const TAIL = 9, HIND_A = 21, HIND_B = 30, FORE_A = 39, FORE_B = 48, HEAD = 57;
-export const EARS = 60, LID = 61, TONGUE = 62, SWEAT = 63, LOOK_X = 64, LOOK_Y = 65, MOUTH = 66, CROSS = 67, WIDE = 68, HEAD_Y = HEAD + 1, HEAD_TURN = HEAD + 2;
+export const TAIL = 9, HIND_A = 21, FORE_A = 39, HEAD = 57;
+const HIND_B = 30, FORE_B = 48;
+export const EARS = 60, LID = 61, TONGUE = 62, SWEAT = 63, LOOK_X = 64, LOOK_Y = 65, MOUTH = 66, CROSS = 67, WIDE = 68, BACK = 69, EAR_A = 70, EAR_B = 71, FACE = 72, PUPIL = 73, /* one ear each; where the face points: 1 ahead, 0 at you, -1 back over the shoulder; how big the pupils are */
+  TAIL_TIP = 18, HEAD_X = HEAD, HEAD_Y = HEAD + 1, HEAD_TURN = HEAD + 2;
 
 export const stand = pose({ spine: [[54, 106, 44], [86, 101, 41], [122, 106, 42]], tail: [[42, 100, 16], [20, 78, 13], [25, 46, 14], [37, 24, 9]], hindA: [[50, 114, 34], [46, 142, 19], [42, 174, 10]], hindB: [[62, 114, 32], [65, 144, 17], [64, 175, 10]], foreA: [[118, 114, 30], [114, 144, 16], [110, 175, 10]], foreB: [[126, 112, 28], [132, 142, 16], [133, 174, 10]], head: [148, 84, 0] });
 const reach = pose({ spine: [[54, 112, 42], [88, 101, 38], [126, 106, 40]], tail: [[42, 106, 15], [18, 96, 12], [4, 74, 13], [2, 54, 7]], hindA: [[48, 118, 34], [26, 138, 18], [4, 156, 9]], hindB: [[56, 122, 32], [42, 148, 17], [22, 170, 9]], foreA: [[128, 114, 30], [156, 134, 16], [182, 146, 9]], foreB: [[122, 118, 28], [142, 148, 15], [164, 166, 9]], head: [154, 84, -4] });
@@ -30,6 +32,13 @@ export const hanging = pose({ spine: [[92, 150, 40], [98, 118, 36], [108, 88, 36
 
 export const lifted = pose({ spine: [[94, 152, 42], [98, 122, 40], [108, 92, 34]], tail: [[86, 162, 14], [80, 182, 12], [94, 194, 11], [112, 188, 6]], hindA: [[92, 158, 32], [110, 172, 17], [116, 188, 10]], hindB: [[96, 158, 28], [124, 166, 15], [132, 180, 9]], foreA: [[110, 98, 24], [126, 116, 15], [124, 134, 10]], foreB: [[106, 98, 24], [114, 122, 15], [110, 140, 10]], head: [118, 70, 4], ears: 0.6, wide: 1.08 });
 
+/* For playing, hiding and sulking */
+export const pawing = pose({ spine: three(sit.slice(0, 9)), tail: [[52, 162, 16], [32, 174, 13], [12, 168, 12], [6, 154, 7]], hindA: three(paws.hindA), hindB: three(paws.hindB), foreA: [[106, 112, 27], [134, 108, 16], [158, 98, 13]], foreB: [[98, 116, 28], [102, 148, 17], [103, 176, 11]], head: [118, 72, 6] });
+export const sniffing = pose({ spine: [[54, 112, 43], [88, 112, 40], [122, 122, 40]], tail: [[42, 106, 15], [22, 88, 12], [22, 62, 12], [30, 44, 7]], hindA: [[50, 120, 34], [44, 146, 19], [40, 174, 10]], hindB: [[62, 120, 32], [64, 148, 17], [62, 175, 10]], foreA: [[120, 128, 28], [122, 152, 16], [120, 175, 10]], foreB: [[126, 126, 26], [138, 150, 15], [142, 174, 10]], head: [160, 112, 6], wide: 1.12 });
+export const pushing = pose({ spine: [[60, 128, 44], [86, 106, 42], [112, 86, 38]], tail: [[48, 134, 15], [28, 144, 12], [10, 138, 12], [2, 124, 7]], hindA: [[58, 136, 34], [42, 156, 18], [34, 175, 11]], hindB: [[68, 138, 32], [58, 160, 17], [56, 175, 11]], foreA: [[118, 86, 24], [142, 82, 14], [161, 76, 11]], foreB: [[116, 94, 22], [140, 100, 13], [161, 100, 10]], head: [134, 62, 8], lid: 0 });
+export const loafing = pose({ spine: [[62, 148, 56], [90, 143, 62], [114, 148, 52]], tail: [[40, 160, 20], [58, 174, 15], [92, 175, 14], [116, 174, 9]], hindA: [[66, 158, 30], [80, 168, 18], [94, 172, 11]], hindB: [[70, 158, 30], [84, 168, 18], [98, 172, 11]], foreA: [[114, 158, 26], [124, 169, 16], [132, 173, 11]], foreB: [[108, 158, 26], [118, 169, 16], [126, 173, 11]], head: [128, 114, 0] });
+export const rolling = pose({ spine: [[56, 158, 42], [88, 162, 42], [116, 158, 42]], tail: [[40, 164, 15], [20, 170, 13], [2, 164, 12], [-8, 150, 7]], hindA: [[58, 148, 30], [46, 128, 17], [54, 108, 11]], hindB: [[70, 148, 30], [74, 126, 16], [86, 110, 11]], foreA: [[108, 144, 26], [106, 122, 15], [96, 106, 11]], foreB: [[118, 144, 26], [128, 122, 15], [124, 104, 11]], head: [142, 150, 62], ears: 0.2 });
+
 export const blend = (a: Pose, b: Pose, t: number): Pose => a.map((v, i) => v + (b[i] - v) * t);
 /** How far one full stride carries it, in drawing units: this is what keeps the paws from sliding. */
 export const reachOf = (fast: number) => 63 + (330 - 63) * fast;
@@ -51,8 +60,18 @@ export function stride(turn: number, fast: number): Pose {
   return blend(walk, run, fast);
 }
 
-/** Paints a pose. `joy` closes the eyes with a smile. */
-export function paint(c: CanvasRenderingContext2D, p: Pose, joy: boolean, ink: string) {
+/** Paints a pose. `joy` closes the eyes with a smile. Seen from behind (BACK), it has no face. */
+/** Something small on its head, for the kind of business somebody picked */
+export type Prop = "hat" | "mirror" | "band" | "tag";
+function wear(c: CanvasRenderingContext2D, what: Prop, size: number, ink: string, back: boolean) {
+  c.save(); c.translate(0, -20); c.scale(size, size); c.translate(0, 20); c.strokeStyle = ink; c.lineWidth = 3.2; c.lineJoin = c.lineCap = "round"; c.fillStyle = "#fff";
+  if (what === "hat") { c.beginPath(); c.moveTo(-15, -25); c.lineTo(-16, -38); c.bezierCurveTo(-36, -42, -26, -64, -11, -58); c.bezierCurveTo(-6, -72, 13, -71, 15, -58); c.bezierCurveTo(31, -62, 35, -42, 18, -38); c.lineTo(17, -25); c.quadraticCurveTo(1, -20, -15, -25); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.moveTo(-15, -34); c.quadraticCurveTo(1, -29, 17, -34); c.stroke(); }
+  else if (what === "tag") { c.beginPath(); c.moveTo(34, -33); c.lineTo(46, -25); c.stroke(); c.translate(46, -26); c.rotate(-0.3); c.scale(0.9, 0.9); c.beginPath(); c.moveTo(0, -4); c.lineTo(11, 6); c.lineTo(11, 32); c.lineTo(-11, 32); c.lineTo(-11, 6); c.closePath(); c.fill(); c.stroke(); c.fillStyle = ink; c.beginPath(); c.arc(0, 7, 2.6, 0, 7); c.fill(); c.lineWidth = 3.6; c.beginPath(); c.moveTo(-5, 17); c.lineTo(5, 17); c.moveTo(-5, 24); c.lineTo(2, 24); c.stroke(); }
+  else { c.lineWidth = 9; c.lineCap = "butt"; c.strokeStyle = what === "band" ? "#e2483d" : "#fff"; c.beginPath(); c.moveTo(-30, -14); c.quadraticCurveTo(1, -26, 31, -14); c.stroke(); if (what === "band") { c.lineWidth = 2.4; c.strokeStyle = "#fff"; c.stroke(); } else if (!back) { c.lineWidth = 3; c.strokeStyle = ink; c.beginPath(); c.arc(4, -27, 11, 0, 7); c.fillStyle = "#e4e9ea"; c.fill(); c.stroke(); c.fillStyle = ink; c.beginPath(); c.arc(4, -27, 3.2, 0, 7); c.fill(); } }
+  c.restore();
+}
+
+export function paint(c: CanvasRenderingContext2D, p: Pose, joy: boolean, ink: string, prop?: Prop | null, size = 1) {
   c.fillStyle = ink;
   const limb = (from: number, count: number) => {
     const g = (i: number, k: number) => p[from + 3 * Math.max(0, Math.min(count - 1, i)) + k];
@@ -65,20 +84,21 @@ export function paint(c: CanvasRenderingContext2D, p: Pose, joy: boolean, ink: s
   };
   limb(TAIL, 4); limb(HIND_A, 3); limb(HIND_B, 3); limb(FORE_A, 3); limb(FORE_B, 3); limb(0, 3);
   /* A neck, so the head never floats */
-  const [hx, hy, turn] = [p[HEAD], p[HEAD + 1], (p[HEAD + 2] * Math.PI) / 180]; c.strokeStyle = ink; c.lineCap = c.lineJoin = "round"; c.lineWidth = 30; c.beginPath(); c.moveTo(p[6], p[7]); c.lineTo(hx - 4, hy + 6); c.stroke();
+  const [hx, hy, turn] = [p[HEAD], p[HEAD + 1], (p[HEAD + 2] * Math.PI) / 180]; c.strokeStyle = ink; c.lineCap = c.lineJoin = "round"; c.lineWidth = 30; c.beginPath(); c.moveTo(p[6], p[7]); c.lineTo(hx - 4 * p[FACE], hy + 6); c.stroke();
   c.save(); c.translate(hx, hy); c.rotate(turn);
   c.beginPath(); c.ellipse(0, 0, 33, 27, 0, 0, 7); c.fill();
-  const e = p[EARS], tip = (x: number, y: number, fx: number, fy: number) => [x + (fx - x) * e, y + (fy - y) * e] as const, [ax, ay] = tip(-23, -40, -40, -27), [bx, by] = tip(25, -41, 40, -29);
+  const f = p[FACE], tip = (e: number, x: number, y: number, fx: number, fy: number) => [x + (fx - x) * e, y + (fy - y) * e] as const, [ax, ay] = tip(p[EARS] + p[EAR_A], -23 - (1 - f), -40, -42, -25), [bx, by] = tip(p[EARS] + p[EAR_B], 25, -41, 42, -27);
   c.lineWidth = 6; c.beginPath(); c.moveTo(-28, -6); c.lineTo(ax, ay); c.lineTo(0, -22); c.closePath(); c.moveTo(3, -22); c.lineTo(bx, by); c.lineTo(29, -6); c.closePath(); c.fill(); c.stroke();
-  const lid = p[LID], look = [p[LOOK_X] * 3.5, p[LOOK_Y] * 3];
-  for (const x of [-7, 17.5]) {
+  if (p[BACK] < 0.5) { const lid = p[LID], look = [p[LOOK_X] * 3.5, p[LOOK_Y] * 3];
+  for (const s of [-1, 1]) { const x = 5.25 * f + 12.25 * s;
     if (joy || lid < 0.14) { c.strokeStyle = "#fff"; c.lineWidth = 3.2; c.beginPath(); if (joy) { c.moveTo(x - 8, 3); c.quadraticCurveTo(x, -9, x + 8, 3); } else { c.moveTo(x - 8, 2); c.quadraticCurveTo(x, 9, x + 8, 2); } c.stroke(); continue; }
-    const wide = p[WIDE], cross = p[CROSS] * 7 * (x < 0 ? 1 : -1), top = -10 * wide + 20 * wide * (1 - lid) + p[CROSS] * 5;
+    const wide = p[WIDE], cross = p[CROSS] * 7 * (s < 0 ? 1 : -1), top = -10 * wide + 20 * wide * (1 - lid) + p[CROSS] * 5;
     c.save(); c.beginPath(); c.moveTo(x - 15, top - cross); c.lineTo(x + 15, top + cross); c.lineTo(x + 15, 20); c.lineTo(x - 15, 20); c.closePath(); c.clip();
-    c.fillStyle = "#fff"; c.beginPath(); c.ellipse(x, 0, 10.5 * wide, 9.8 * wide, 0, 0, 7); c.fill(); c.fillStyle = ink; c.beginPath(); c.ellipse(x + 1.6 + look[0], look[1], 5.2 / wide, 6.6 / wide, 0, 0, 7); c.fill(); c.fillStyle = "#fff"; c.beginPath(); c.arc(x + 3.6 + look[0], look[1] - 2.7, 1.9, 0, 7); c.fill(); c.restore();
+    c.fillStyle = "#fff"; c.beginPath(); c.ellipse(x, 0, 10.5 * wide, 9.8 * wide, 0, 0, 7); c.fill(); c.fillStyle = ink; c.beginPath(); c.ellipse(x + 1.6 * f + look[0], look[1], Math.min(8.6, 5.2 / wide * p[PUPIL]), Math.min(8.8, 6.6 / wide * (0.5 + p[PUPIL] / 2)), 0, 0, 7); c.fill(); c.fillStyle = "#fff"; c.beginPath(); c.arc(x + 1.6 * f + 2 + look[0], look[1] - 2.7, 1.9 * (0.7 + 0.3 * p[PUPIL]), 0, 7); c.fill(); c.restore();
   }
-  if (p[MOUTH] > 0.06) { const m = p[MOUTH]; c.fillStyle = "#ee6076"; c.beginPath(); c.ellipse(6, 15, 7.5, 8.5 * m, 0, 0, 7); c.fill(); }
-  if (p[TONGUE] > 0.08) { const t = p[TONGUE]; c.fillStyle = "#ee6076"; c.beginPath(); c.moveTo(0, 14); c.quadraticCurveTo(6, 16, 12, 14); c.lineTo(12, 14 + 9 * t); c.quadraticCurveTo(6, 14 + 17 * t, 0, 14 + 9 * t); c.closePath(); c.fill(); }
+  if (p[MOUTH] > 0.06) { const m = p[MOUTH]; c.fillStyle = "#ee6076"; c.beginPath(); c.ellipse(6 * f, 15, 7.5, 8.5 * m, 0, 0, 7); c.fill(); }
+  if (p[TONGUE] > 0.08) { const t = p[TONGUE]; c.fillStyle = "#ee6076"; c.beginPath(); c.moveTo(0, 14); c.quadraticCurveTo(6, 16, 12, 14); c.lineTo(12, 14 + 9 * t); c.quadraticCurveTo(6, 14 + 17 * t, 0, 14 + 9 * t); c.closePath(); c.fill(); } }
+  if (prop && size > 0.02) wear(c, prop, size, ink, p[BACK] >= 0.5);
   c.restore();
   if (p[SWEAT] > 0.05) { c.globalAlpha = Math.min(1, p[SWEAT]); c.fillStyle = "#fff"; c.strokeStyle = ink; c.lineWidth = 2.2; for (const [x, y] of [[hx - 47, hy - 26], [hx + 48, hy - 22]]) { c.beginPath(); c.moveTo(x, y - 9); c.quadraticCurveTo(x + 8.500, y + 5, x, y + 6); c.quadraticCurveTo(x - 8.500, y + 5, x, y - 9); c.closePath(); c.fill(); c.stroke(); } c.globalAlpha = 1; }
 }
