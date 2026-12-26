@@ -120,7 +120,14 @@
 .b-write { display: grid; gap: 1.8rem 5vw; } .b-picks { display: grid; align-content: start; gap: 1.1rem; } .b-picks fieldset span { background: #fff; } .b-picks legend { margin-bottom: 0.45rem; } .home .b-picks fieldset span { padding: 0.5rem 1rem; font-size: 1rem; } .home .b-picks fieldset { gap: 0.4rem; }
 .b-bubble { position: relative; max-width: none; padding: 1em 1.15em 1.1em; border-radius: 1em 1em 1em 0; background: #fff; font-size: clamp(1.2rem, 1.75vw, 1.8rem); font-weight: 600; line-height: 1.28; letter-spacing: -0.02em; overflow-wrap: anywhere; } .b-bubble::after { content: ""; position: absolute; left: 0; top: calc(100% - 1px); width: 0.85em; height: 0.7em; background: #fff; clip-path: polygon(0 0, 100% 0, 0 100%); }
 .b-send { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.8rem; margin-top: 1.5rem; } .b-to { display: flex; align-items: center; gap: 0.7rem; } .b-to img { width: 3rem; height: 3rem; border-radius: 50%; } .b-to p { line-height: 1.3; } .b-send .b-actions { gap: 0.5rem; } .b-send .b-btn { min-height: 3rem; padding-inline: 1.25rem; font-size: 1rem; }
-.b-end footer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 2rem; margin-top: 2.2rem; padding-top: 0.9rem; border-top: 1px solid color-mix(in srgb, var(--hero), var(--ink) 20%); font-size: 1rem; } .b-end footer ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; font-weight: 600; } .b-end footer a { display: inline-block; padding-block: 0.3rem; text-underline-offset: 0.25em; }
+.b-end footer { display: grid; margin-top: 2.2rem; padding-top: 1.4rem; border-top: 1px solid color-mix(in srgb, var(--hero), var(--ink) 20%); font-size: 1rem; line-height: 1.45; }
+.b-end footer ul { display: grid; align-content: start; } .b-end footer a { display: inline-block; padding-block: 0.22rem; font-weight: 500; white-space: nowrap; text-decoration: none; text-underline-offset: 0.25em; } .b-end footer a:hover { text-decoration: underline; } .b-end footer strong { display: block; font-weight: 600; } .b-end footer .cat-off { display: block; padding: 0.22rem 0; font-weight: 500; }
+/* What I am on the left, then services, pages and contact, each in its own column */
+@media (min-width: 700px) {
+  .b-end footer { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1.1rem 1.4rem; } .b-end footer > p { grid-column: 1 / -1; padding-top: 0.22rem; text-wrap: pretty; }
+  .b-end footer > nav:first-of-type ul { grid-auto-flow: column; grid-template-rows: repeat(3, auto); column-gap: clamp(1.4rem, 2.4vw, 2.4rem); }
+}
+@media (min-width: 1200px) { .b-end footer { grid-template-columns: 23rem repeat(3, auto); } .b-end footer > p { grid-column: auto; } }
 
 @media (min-width: 1000px) {
   .b-title { grid-template-columns: 7fr 5fr; align-items: end; } .b-title p { padding-bottom: 0.4rem; }
@@ -201,7 +208,8 @@
   .b-process { gap: 1.1rem; grid-template-columns: 3.2rem 1fr; } .b-process ol { gap: 1.35rem; padding-bottom: 0.4rem; } .b-process li p { margin-top: 0.2rem; font-size: 1.02rem; line-height: 1.45; }
   .b-ask { gap: 1.4rem; } .b-ask h2 + p { max-width: none; margin-top: 0.6rem; font-size: 1.06rem; } .b-faq summary { padding-block: 1rem; font-size: 1.18rem; }
   .b-write { gap: 1.4rem; } .home .b-picks fieldset span { padding: 0.48rem 0.85rem; } .b-send { margin-top: 1.2rem; } .home .b-send .b-actions { flex-wrap: nowrap; width: 100%; } .b-send .b-btn { flex: 1 1 auto; padding-inline: 0.8rem; gap: 0.45rem; } .b-to img { width: 2.3rem; height: 2.3rem; } .b-to p { font-size: 1rem; }
-  .home .b-end > div > footer { grid-template-columns: 67% 1fr; gap: 0.9rem 0; padding-top: 1.1rem; } .b-end footer > nav ul { display: grid; } .b-end footer > nav a, .b-end footer > ul a { text-decoration: none; } .b-end footer > :is(p, ul) { grid-column: 1 / -1; margin: 0; } .b-end footer > ul { display: grid; grid-template-columns: 67% 1fr; gap: 0; } .b-end footer > ul li:nth-child(1) { order: 1; } .b-end footer > ul li:nth-child(3) { order: 2; } .b-end footer > ul li:nth-child(2) { order: 3; } .b-end footer > ul li:nth-child(4) { order: 4; }
+  .b-end footer { grid-template-columns: 67% 1fr; gap: 0.9rem 0; padding-top: 1.1rem; } .b-end footer a { padding-block: 0.3rem; } .b-end footer > :is(p, ul) { grid-column: 1 / -1; } .b-end footer > ul { grid-template-columns: 67% 1fr; } .b-end footer > ul li:nth-child(1) { order: 1; } .b-end footer > ul li:nth-child(3) { order: 2; } .b-end footer > ul li:nth-child(2) { order: 3; } .b-end footer > ul li:nth-child(4) { order: 4; }
+  @media (max-width: 359px) { .b-end footer > ul { grid-template-columns: 1fr; } .b-end footer > ul li:nth-child(n) { order: 0; } }
 }
 
 /* The five layers on phones and tablets: a tower down the left side, each layer lying beside its own name. Nothing is pinned. */
@@ -216,7 +224,6 @@
   .b-names { isolation: isolate; } .b-names.is-ready .b-tile { transition: translate 0.75s cubic-bezier(0.3, 0.85, 0.3, 1); } .b-names.is-ready :is(h3, p) { transition: opacity 0.45s 0.2s; }
   .b-names.is-stepped .b-tile { translate: 0 var(--from, 0); } .b-names.is-stepped > li:not(.is-here) :is(h3, p) { opacity: 0; }
 }
-@media (min-width: 1000px) { .b-end footer { font-size: 0.95rem; } .b-end footer > ul { gap: 0 1.2rem; } }
 /* On phones the question button is an icon from the start, so it never covers the words */
 @media (max-width: 699px) { .home .assist:not(.is-open) .assist__open { max-width: 3.4rem; padding-inline: 1.05rem; gap: 1.6rem; overflow: hidden; white-space: nowrap; animation: none; } .home .assist__open svg { flex: none; } }
 /* In the first view of the homepage only WhatsApp floats beside the words; the question button joins it on scroll */

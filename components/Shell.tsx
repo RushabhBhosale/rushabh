@@ -33,10 +33,10 @@ export function Shell({ children, graph = [], need, write = true }: { children: 
         <div className="b-wrap">
           {write && <section aria-labelledby="b-e"><Message need={need} title={<h2 id="b-e">Your first message is already written</h2>} /></section>}
           <footer>
+            <p><strong>RushabhBuilds, Navi Mumbai</strong> I meet clients in Mumbai and Thane, and work online with everyone else.</p>
             <nav aria-label="Services"><ul>{services.map((s) => <li key={s.slug}><Link href={`/services/${s.slug}`}>{s.name}</Link></li>)}</ul></nav>
             <nav aria-label="More pages"><ul>{links.slice(1).map(([href, label]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul></nav>
-            <p>RushabhBuilds, Navi Mumbai. I meet clients in Mumbai and Thane, and work online with everyone else.</p>
-            <ul><li><a href={contact.phoneHref}>{contact.phone}</a></li><li><a href={`mailto:${contact.email}`}>{contact.email}</a></li><li><a href={contact.github} target="_blank" rel="noopener">GitHub</a></li><li><a href={contact.linkedin} target="_blank" rel="noopener">LinkedIn</a></li></ul>
+            <ul aria-label="Contact"><li><a href={contact.phoneHref}>{contact.phone}</a></li><li><a href={`mailto:${contact.email}`}>{contact.email}</a></li><li><a href={contact.github} target="_blank" rel="noopener">GitHub</a></li><li><a href={contact.linkedin} target="_blank" rel="noopener">LinkedIn</a></li></ul>
           </footer>
         </div>
       </div>

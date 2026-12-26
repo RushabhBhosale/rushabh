@@ -55,7 +55,6 @@
 .home .p-text aside { margin-top: 3.4rem; padding-top: 1.6rem; border-top: 1px solid var(--line); } .home .p-text aside h2 { margin: 0 0 0.6rem; font-size: 1.6rem; } .p-text aside li a { display: inline-block; padding-block: 0.35rem; }
 
 /* Footer: small links to every service and page */
-.home .b-end footer { display: grid; gap: 0.1rem 2rem; } .b-end footer > p { margin-top: 0.4rem; }
 .b-end > div > footer:first-child { margin-top: 0; border: 0; padding-top: 0; }
 
 @media (min-width: 1000px) {
@@ -66,7 +65,7 @@
   .p-cases:is(.is-2, .is-3, .is-all) { grid-template-columns: 1fr 1fr; } .p-cases.is-3 { grid-template-columns: repeat(3, 1fr); } .is-3 .b-frame { aspect-ratio: 1.15; } .is-3 .is-phones > img { width: 38%; } .is-1 .b-frame { aspect-ratio: 2.1; } .is-all > :first-child { grid-column: 1 / -1; } .is-all > :first-child .b-frame { aspect-ratio: 2.1; }
   .p-lead .b-frame { aspect-ratio: 1.9; } .p-lead .is-dark > img { width: 108%; } .p-top { grid-template-columns: 7fr 5fr; align-items: end; } .p-top > nav { grid-column: 1 / -1; }
   .p-guide { grid-template-columns: 17rem 1fr; } .p-guide > header { grid-column: 1 / -1; margin-bottom: 1.5rem; } .p-guide > nav { position: sticky; top: 2rem; align-self: start; font-size: 1rem; }
-  .p-also { grid-template-columns: 5fr 7fr; align-items: baseline; } .home .b-end footer { grid-template-columns: auto 1fr; justify-content: space-between; } .b-end footer > nav:nth-of-type(2) ul, .b-end footer > ul { justify-content: flex-end; }
+  .p-also { grid-template-columns: 5fr 7fr; align-items: baseline; }
 }
 @media (max-width: 999px) { .p-art { min-height: 74vw; } .p-me { height: 100vw; margin-inline: calc(var(--pad) * -1); } .p-up.is-both { position: relative; } .p-art:has(.is-both, .is-one) { min-height: 0; } .p-art > div:first-child:not(.p-me):has(.is-both, .is-one) { position: static; } .p-up.is-one { position: relative; } .p-lead .b-frame { aspect-ratio: 1.1; } .p-guide > nav { padding: 1.2rem 1.3rem; border-radius: 0.8rem; background: var(--soft); } .b-frame.is-flow { gap: 1.2rem; } .is-flow > img { height: auto; } .is-flow > img:first-child { width: 100%; } }
 @media (max-width: 560px) { .p-up.is-both { grid-template-columns: 1fr; } .p-up.is-both > div:last-child { display: none; } .home .p-climb :is(th, td) { padding-right: 0.7rem; } }
