@@ -3,17 +3,23 @@
 import { useEffect, useRef, useState } from "react";
 import { contact, questions } from "@/lib/content";
 import { ChatIcon, CloseIcon, WhatsAppIcon } from "./Icons";
+import { placeHelp } from "./placeHelp";
 import "./assist.css";
 
 /** WhatsApp button and a chatbot that answers from the prepared list in lib/content.ts */
 export function Assist() {
   const [open, setOpen] = useState(false);
   const [asked, setAsked] = useState<number[]>([]);
+  const aside = useRef<HTMLElement>(null);
   const launcher = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const log = useRef<HTMLDivElement>(null);
   const opened = useRef(false);
   const left = questions.map((_, i) => i).filter((i) => !asked.includes(i));
+
+  useEffect(() => {
+    if (!open && aside.current) return placeHelp(aside.current);
+  }, [open]);
 
   useEffect(() => {
     if (!open) {
@@ -41,9 +47,9 @@ export function Assist() {
   };
 
   return (
-    <aside aria-label="Quick help" className={open ? "assist is-open" : "assist"}>
+    <aside ref={aside} aria-label="Quick help" className={open ? "assist is-open" : "assist"}>
       {open && (
-        <div className="assist__panel" role="dialog" aria-label="Quick answers" tabIndex={-1} ref={panel}>
+        <div className="assist__panel" role="dialog" id="quick-answers" aria-label="Quick answers" tabIndex={-1} ref={panel}>
           <div className="assist__head">
             <div>
               <strong>Quick answers</strong>
@@ -72,7 +78,7 @@ export function Assist() {
         </div>
       )}
       <div className="assist__dock">
-        <button type="button" className="assist__open" ref={launcher} aria-expanded={open} onClick={() => setOpen(!open)}><ChatIcon />Ask a question</button>
+        <button type="button" className="assist__open" ref={launcher} aria-expanded={open} aria-haspopup="dialog" aria-controls={open ? "quick-answers" : undefined} onClick={() => setOpen(!open)} aria-label="Ask a question" title="Ask a question"><ChatIcon /></button>
         <a className="assist__wa" href={contact.whatsapp} target="_blank" rel="noopener" aria-label="Chat with Rushabh on WhatsApp"><WhatsAppIcon /></a>
       </div>
     </aside>

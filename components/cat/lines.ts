@@ -1,31 +1,64 @@
-import type { Rand } from "./mind";
-import { pick } from "./said";
-
-/* Everything the cat can say. Add, change or delete lines freely: short ones work best (about 30 letters at most).
-   Every line is used before one comes back, also after a reload (said.ts). */
+// Each pool describes one thing the cat is doing or feeling. Page events
+// (including which project, question or service is visible) live in taunts.ts.
 export const lines = {
-  /* On its own, when nothing happens */
-  idle: ["I'm not lazy. I'm buffering.", "Found a bug. Ate it.", "I work here. This is it.", "What's a website? I live in one.", "I forgot what I was doing.", "Is it dinner? How about now?", "I sat on code. It still works.", "I'm thinking. No. Gone.", "Big plans today. Sit.", "I licked the homepage.", "Nice cursor. Is it food?", "I had a thought. It left.", "I'm on a break. Since birth.", "Meeting at three. With a wall.", "I guard this pixel.", "My job? Cat.", "Everything here is mine. Ask him.", "I pressed something. It's fine."],
-  
-  /* Arriving in a part of the page, once each */
-  hero: ["Oh. A human. Act natural.", "Hi. I came with the website."], services: ["He does these. I do naps.", "No fish shop? Bold."], benefits: ["Reason one: me. I think."], work: ["I helped. I sat on the keys.", "He made these. I was warm."], scene: ["Five layers. Like a sandwich."], process: ["Steps. I know stairs."], questions: ["Ask me. I know fish."], contact: ["Say hello. He likes that.", "Write something. I'll nod."],
-  /* Exploring */
-  inspect: ["Sniff. Not fish.", "Smells like website.", "Fascinating. A rectangle.", "Yes. This is a thing."], push: ["It's glued. How rude.", "Ten out of ten. Won't budge.", "Fine. Stay there, then."], letters: ["I'm reading. With feet.", "Big letters. Small cat."], headline: ["I sat. It's better now.", "Read around me."], climb: ["Up. Why? Up.", "I climb. Then I regret."],
-  peek: ["You saw nothing.", "Totally invisible. Obviously.", "I was never here."], ambush: ["Boo. Terrifying, I know.", "Gotcha. Shocking, right?", "Surprise. I'm still here."], zoom: ["Very important sprint!", "No reason. Bye!"], nap: ["Big day. Did nothing.", "Wake me for the applause.", "In a meeting. Eyes closed."],
-  loose: ["It was like that.", "It fell. Alone. Strange.", "Oops. Spelling."], mended: ["Fixed it. I'm a developer now.", "Good as new. Ish."], stuck: ["Up was easy. Down is new.", "I live here now.", "I forgot about down."], lift_me: ["No rush. Just stuck.", "Any day now. Pick me up."], unstuck: ["Never needed you. Obviously.", "I was enjoying the view."], rescued: ["Took a hero. You'll do.", "I had it. But thanks.", "Fine. You're my human now."],
-  /* Moving */
-  land: ["I landed. Did you see? Look.", "Feet first. Usually.", "Easy. I closed my eyes."], hard: ["Ow. On purpose.", "The floor is still there.", "Nailed it. With my face.", "I meant to do that.", "Who put the ground there?"], edge: ["Just hanging out. Literally.", "This is fine."], slip: ["Smooth. Very smooth.", "Who moved the page? Honestly."],
-  tired: ["Exercise. What a great idea.", "I'm a cat, not a cheetah.", "And that was my cardio."], ahead: ["Oh, you made it. Finally.", "I've been here for ages.", "No hurry. I only ran."], hurry: ["Sure. Leave the cat.", "Short legs. Thanks for asking.", "Oh, we're speed-reading?"],
-  /* You and the cat */
-  stroke: ["Acceptable.", "Left a bit. No, my left.", "Finally, some service.", "You may continue.", "Purr. Don't tell anyone."], friend: ["You're okay. Bring a project.", "I like you. Hire him.", "You're my favourite. Today."], belly: ["Belly. Totally not a trap.", "Go on. What could go wrong?"],
-  annoyed: ["Oh good. Poking.", "Yes, I'm a button. Clearly.", "Do you mind?", "Charming."], tail: ["That's attached, you know.", "The tail. How original."], woken: ["Oh good. I was only sleeping.", "Five more hours.", "This had better be fish."],
-  angry: ["Wonderful. I'm furious.", "I'll be writing a review.", "We're on a break."], dodge: ["So close. Not really.", "Nope.", "Nice try. Adorable.", "Was that your fast one?", "Oh no. You missed."], taunt: ["I'll wait. Take a nap.", "Shall I slow down for you?", "I'm not even running.", "Good effort. Wrong place."], win: ["Congratulations. It's a cat."], again: ["I let you. Obviously.", "Lucky. Very lucky.", "Wow. Twice. Tell everyone.", "Fine. That one counts."], truce: ["Fine. I forgive you. Ish.", "Truce. I'm very generous."], refuse: ["I'd love to. No.", "My people will call you."],
-  near: ["Is that a mouse? Asking for me.", "You're close. I like it. I don't.", "Oh, it moves."], bait: ["Bet you can't. No pressure.", "Catch me. Or don't. Do.", "I'm right here. Just saying."], ignore: ["I don't see you. Obviously.", "Busy. Doing nothing."],
-  come: ["Fine. Coming. Happy?", "You called, your majesty?", "This better be food.", "I was coming anyway."], arrived: ["I came all this way. And?", "Here I am. Try to stay calm.", "And the fish is where?"], startle: ["Oh, lovely. My heart.", "Warn a cat, maybe?", "One life down. Thanks."],
-  hunt: ["Hold still. It's only polite.", "I let it go. On purpose.", "Come back. I just want to talk."], lift: ["Oh, we're flying now. Great.", "Did I ask? I did not.", "This is not dignified.", "Lovely view. Put me down."], shake: ["I'm a cat, not a cocktail.", "Yes. Shake it. That helps."], thrown: ["Rude! Again!", "I believe I can fl... no."], put: ["Such luxury. Two stars.", "I'll walk from here. Thanks."],
-  
-  reads: ["Ooh, words. Go on.", "I'm reading. Which way is up?", "Good. Now add fish."], cheer: ["You pressed it! I love you.", "Sent? Fish is coming!", "Good human. Best human.", "A client! Is that a fish?", "You did it. I helped. I sat."], after: ["So? Did you tell him about me?", "Is the fish on its way?"], point: ["This one. It's green.", "Press this. Feed me. Professionally.", "Psst. Green button."],
+  hero: ["That's Rushabh.", "I share this page with him.", "He lets me climb the letters.", "I picked the sunny side.", "See that shoulder?", "He gets the big letters.", "I come with the view.", "He's my keyboard warmer.", "I know that face.", "His name makes a good shelf."],
+  services: ["Six little windows.", "I patrol the storefronts.", "I like the tiny screens.", "Which window is sunniest?", "All this fits on his desk?", "I can fit behind those.", "So many little ledges.", "I want the corner window."],
+  benefits: ["I like the part with pictures.", "He shows me things too.", "I'm here for the preview.", "The sketch smells interesting.", "I supervise from here.", "This is my lookout.", "I watch him draw.", "I inspect the corners."],
+  work: ["I watched him make these.", "The shelves slide sideways.", "My favorite row of windows.", "These move when you swipe.", "I know these screens.", "I sat through the late bits.", "I know a shortcut across.", "I like the sliding shelves."],
+  scene: ["Five places to hide.", "I like the top layer.", "Can I get between them?", "I count five.", "A stack of warm things.", "What's under the top one?", "I'll take the highest one.", "The bottom looks cozy."],
+  process: ["Five steps. I can jump that.", "He likes a plan.", "My first step is a sniff.", "I do steps two at a time.", "I follow the line.", "I like a trail.", "I'll watch the first step.", "I take the scenic route."],
+  questions: ["I like the little flaps.", "What opens in here?", "Ask about the keyboard.", "I've got a question too.", "Did anyone ask about dinner?", "What's behind each one?", "I watch for openings.", "So many tiny doors."],
+  contact: ["He reads his messages.", "I sit by the mailbox.", "I can carry a note.", "I know where this goes.", "I'll leave room to write.", "That's his inbox.", "I'll wait by the envelope.", "Paw print for a signature?"],
+  idle: ["That speck moved.", "A fly would be nice.", "I can hear the fridge.", "I smell warm dust.", "Was that a tin?", "My ear heard something.", "I could nap standing up.", "I forgot why I stood up.", "My paw tastes like paw.", "This spot is mine now."],
+
+  // Exploring
+  inspect: ["Snff.", "Smells new.", "Who sat here?", "A very square smell.", "Checking for crumbs.", "Something under here.", "I smell fingerprints.", "No mice so far.", "Someone's been here.", "Interesting corner.", "Needs a little fur.", "I'll leave my scent."],
+  push: ["Just a little nudge.", "Will it tip?", "One more paw.", "It's heavier than it looks.", "It moved. A bit.", "Testing the edge.", "I can budge it.", "What if I lean?", "A stubborn thing.", "I need both paws."],
+  letters: ["Mind the gaps.", "Reading with my toes.", "These have a nice spring.", "A little alphabet walk.", "Soft underpaw.", "I like the tall ones.", "Hopscotch.", "Every letter has a roof.", "I can walk on words.", "Watch my feet."],
+  headline: ["A warm word.", "I fit on one line.", "Reserved for cats.", "These letters hold me.", "A shelf with spelling.", "I found my line.", "A nice flat bit.", "I claim this word.", "Just wide enough.", "A loaf of letters."],
+  climb: ["Claws first.", "Almost there.", "I've climbed higher.", "One paw at a time.", "Look up.", "I like the view already."],
+  peek: ["You saw the ears.", "How did you know?", "Was it my whiskers?", "Found me.", "I saw you first.", "I forgot to hide my ears.", "You found my nose.", "Shh. I'm hiding.", "You peeked too.", "I was watching you."],
+  ambush: ["Prrt!", "Did I get it?", "Surprise paws.", "One sudden cat.", "I almost had it.", "Brrrap!", "You saw that?", "From the shadows."],
+  zoom: ["Quick lap.", "Something twitched.", "I heard the kitchen.", "A burst of paws.", "Suddenly, speed.", "I need to run. Now.", "My feet have plans.", "There it goes!"],
+  nap: ["Wake me for dinner.", "Tucking in.", "This spot will do.", "Just resting my ears.", "One tiny nap.", "Guard my tail.", "I'm going round.", "Time to fold.", "I'll dream of birds.", "A warm little circle."],
+  loose: ["That letter was wobbly.", "Paw slipped.", "A little crooked.", "They wiggle!", "I may have moved one.", "I can straighten those.", "Loose letters.", "I barely touched it."],
+  mended: ["All in a row.", "Straight again.", "See? Good as new.", "I put them back.", "All the letters are home.", "One good stomp."],
+  stuck: ["Up was easier.", "How far down is that?", "I may need a paw.", "It's high up here.", "I forgot about down.", "A hand, perhaps?", "I seem to live here now.", "That's a long way down."],
+  lift_me: ["Pick me up?", "A lift down?", "Can I borrow your paw?", "A little help?", "Reach up here.", "I'd like a ride."],
+  unstuck: ["I can manage.", "I found a way.", "I remember how now.", "I'll do it myself.", "Just measuring.", "I was thinking."],
+  rescued: ["My hero.", "I'll remember that paw.", "Much better down here.", "You came for me.", "Prrrup. Thanks.", "That's a good hand.", "I owe you a slow blink.", "Safe paws."],
+  hard: ["I meant to do that.", "Four paws. Still here.", "That was a loud floor.", "Nobody saw.", "Tail's fine.", "Let me smooth my fur.", "A little thump.", "I landed, didn't I?"],
+  edge: ["Good claws.", "Just two paws for now.", "Still holding.", "I can pull up.", "My toes have it.", "Testing my grip."],
+  ahead: ["I'll wait here.", "Good view from here.", "I found us a spot.", "I'll scout ahead.", "Down here.", "I saved a space."],
+
+  // Touch and proximity
+  stroke: ["Prrrr.", "Right there.", "Again?", "You found the spot.", "My turn to lean.", "Mrrrp.", "A little to the left.", "I'd like another.", "Don't move that hand.", "Yes. That bit.", "I was hoping you'd do that.", "My paws are making biscuits.", "I like your technique.", "Longer strokes, please.", "I could melt.", "That got the motor going.", "You've got warm paws.", "Oh, that's nice.", "Keep that up.", "I can purr louder."],
+  chin: ["Chin up. Go on.", "Under here.", "A little higher.", "Yes, the chin.", "That's my soft spot.", "You found my whiskers.", "Right under my nose.", "Chin scratches!", "I'll lean into that.", "There goes my purr.", "My whiskers approve.", "A tiny bit more."],
+  head: ["Between the ears.", "My forehead likes you.", "Bump.", "Do the other ear too.", "Mind the whiskers.", "I'll push back.", "A good head rub.", "Little headbutt.", "Right behind the ear.", "Oh, my ears.", "I saved this ear for you.", "Forehead first."],
+  knead: ["Making biscuits.", "Left paw. Right paw.", "I do this when I'm happy.", "Soft paws.", "The dough needs work.", "I forgot to stop purring.", "Kneading helps.", "A little paw massage.", "My feet do this by themselves.", "I could do this all day."],
+  friend: ["You're my person now.", "I saved you a spot.", "I know that hand.", "I'll sit a little closer.", "You can stay.", "I'll share the sunbeam.", "That purr's for you.", "I trust those fingers.", "I like when you come back.", "You smell familiar.", "You get both slow blinks.", "I pick you."],
+  belly: ["Look. No touching.", "Soft side up.", "I trust you. Mostly.", "Belly on display.", "Four paws ready.", "A little upside down.", "Watch the back feet.", "It's a very soft trap."],
+  annoyed: ["Too many taps.", "Easy on the fur.", "That's enough.", "One paw at a time.", "Let me fix my coat.", "Space, please.", "My ears are going back.", "I need a moment.", "Gently.", "Paws off for a bit.", "You're ruffling me.", "Let me sit."],
+  tail: ["That's attached.", "My tail!", "Careful back there.", "That end has feelings.", "Mind the tail.", "My balance lives there.", "That bit's mine.", "Wrong end.", "I felt that.", "Whose paw was that?"],
+  woken: ["Mrr?", "I was chasing a moth.", "Is it morning?", "One more nap.", "I was in a box.", "Is breakfast ready?", "My dream had birds.", "I was asleep in the sun.", "Five more hours.", "I heard you in my dream.", "What did my ears miss?", "I was just catching it."],
+  angry: ["Hss.", "Let go of the fur.", "I need my space.", "No more paws.", "My tail is speaking.", "Enough now.", "I'm taking a break.", "Listen to the ears."],
+  dodge: ["Missed a whisker.", "Too slow.", "Over here.", "I saw you coming.", "Paws like smoke.", "Try a quieter step.", "Almost!", "My ears warned me.", "Close one.", "Did you catch the air?", "A hair too late.", "Here, then there."],
+  taunt: ["Think you're quick?", "One paw free.", "I'll give you a second.", "Try again?", "Go on then.", "Catch a whisker.", "I'm right here.", "I'm watching that paw."],
+  win: ["You got me!", "Quick paws!", "Caught fair and square.", "I surrender.", "You caught a cat.", "Well pounced.", "I didn't see that coming.", "You win this round.", "All right. A truce.", "Nice catch."],
+  again: ["Caught again.", "You're getting good.", "I let you. Maybe.", "Again? Clever paws.", "I need a new trick.", "I know that move now.", "You got faster.", "Another clean catch."],
+  refuse: ["I'll stay here.", "Maybe later.", "This spot's too warm.", "My paws voted no.", "I just sat down.", "Come to me.", "I'll watch from here.", "I heard. I'm thinking."],
+  near: ["What's that little arrow?", "Let me sniff.", "Your mouse smells funny.", "Just a little closer.", "Hold still a second.", "Whisker distance.", "I can see you.", "Slow paws.", "You came close.", "Is that for me?"],
+  bait: ["Catch me?", "Bet you can't.", "I'm within reach.", "Try a little pounce.", "Want to play?", "I might run.", "Watch the tail.", "Ready when you are."],
+  ignore: ["I heard you.", "One ear is listening.", "I'm busy sitting.", "I might come later.", "I'm thinking about it.", "I like it here.", "I know you're there.", "I see you with my ears."],
+  come: ["You called?", "On my way.", "Wait for my paws.", "I'll have a look.", "Did you find something?", "I heard that tap.", "Let me sniff it first.", "I'll check.", "I'm coming over.", "Is that a crumb?"],
+  arrived: ["Here I am.", "What did you find?", "You wanted a cat?", "This the spot?", "I came to see.", "What's down here?", "Show me.", "I followed the sound.", "Now what?", "I'm listening."],
+  startle: ["Brrp!", "That was close.", "My ears jumped.", "A tap!", "Who was that?", "I felt the floor twitch.", "Was that you?", "My tail went up."],
+  hunt: ["It moved again.", "Nearly caught it.", "Quiet paws.", "I saw a twitch.", "Sneaky mouse.", "Got a taste of air.", "I had it for a second.", "One more pounce."],
+  lift: ["Where are we going?", "My paws are dangling.", "I'm tall.", "I can see over everything.", "There's air under my feet.", "Take me to the sunny bit.", "A little higher?", "I'll hang on.", "I have four loose paws.", "Good view up here."],
+  shake: ["Steady.", "My ears are rattling.", "Easy there.", "I'm getting dizzy.", "Hold still, please.", "All my fur went sideways."],
+  thrown: ["I prefer the stairs.", "That was quite a launch.", "I flew!", "Feet first.", "I need to comb my tail.", "Did you see my paws?", "I felt the wind.", "Next time, a soft spot."],
+  put: ["Paws back on.", "This'll do.", "I'll take it from here.", "A new spot.", "I like solid ground.", "Let me get my balance.", "I'll sit where you put me.", "I've got my feet back."],
+  point: ["His messages go here.", "I know that green one.", "That's his WhatsApp.", "I hear his phone ping.", "I sit by this button.", "I'll point with a paw."],
+  cheer: ["A note for him!", "I saw you reach for send.", "I'll get off his keyboard.", "He likes hearing from you.", "I'll leave him the chair.", "A little mail trot."],
 } as const;
 export type Topic = keyof typeof lines;
-/** Empty when every line about it was said a moment ago */
-export const talker = (rand: Rand) => (topic: Topic) => pick(rand, lines[topic]);

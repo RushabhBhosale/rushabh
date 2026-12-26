@@ -5,31 +5,59 @@ import "./cat.css";
 import type { CatEngine } from "./engine";
 import type { Rules } from "./world";
 
-/* A black cat that lives on the page. Give it the rules of a page (see homepage.ts) and it finds its own way.
-   How it moves and decides is in engine.ts, how its body follows in soft.ts, what the page does under it in weight.ts, what it feels in mind.ts, what it can stand on in world.ts, what it says in lines.ts, what it notices about somebody in habits.ts and says about that in taunts.ts, how it looks in art.ts.
-   Decoration only: hidden from screen readers, loaded after the page. Where motion is reduced it only sits there.
-   What it remembers stays in the visitor's own browser. Remove <Cat /> and it is all gone.
-   While developing: ?cat=hide&seed=7 starts with one behaviour, the same way every time, and window.__cat can start any other. */
+/** Phones, upright or on their side. The cat is not shown or loaded there. */
+const PHONE = "(max-width: 699px), (pointer: coarse) and (max-height: 499px)";
+type DebugWindow = Window & { __cat?: CatEngine["test"] };
+
+/** Decoration only. It keeps still for people who ask their device for less motion.
+ * In development, ?cat=hide&seed=7 and window.__cat exercise specific moves. */
 export function Cat({ rules }: { rules: Rules }) {
-  const root = useRef<HTMLDivElement>(null), letters = useRef<HTMLDivElement>(null), cat = useRef<CatEngine | null>(null), [here, setHere] = useState(false), [still, setStill] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const letters = useRef<HTMLDivElement>(null);
+  const [still, setStill] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [phone, setPhone] = useState(true);
 
   useEffect(() => {
-    let gone = false; const calm = matchMedia("(prefers-reduced-motion: reduce)"), change = () => setStill(calm.matches); change(); calm.addEventListener("change", change);
-    const t = setTimeout(() => import("./engine").then(() => { if (!gone) setHere(true); }), 1200);
-    return () => { gone = true; clearTimeout(t); calm.removeEventListener("change", change); };
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    const small = matchMedia(PHONE);
+    const change = () => { setStill(calm.matches); setPhone(small.matches); };
+    change();
+    calm.addEventListener("change", change);
+    small.addEventListener("change", change);
+    const timer = setTimeout(() => setReady(true), 800);
+    return () => {
+      clearTimeout(timer);
+      calm.removeEventListener("change", change);
+      small.removeEventListener("change", change);
+    };
   }, []);
 
   useEffect(() => {
-    if (!here) return;
-    let gone = false;
+    if (!ready || phone) return;
+    let gone = false, cat: CatEngine | undefined;
+    const test = process.env.NODE_ENV === "production" ? null : new URLSearchParams(location.search);
     import("./engine").then(({ createCat }) => {
-      const el = root.current; if (gone || !el) return; const find = <T extends Element>(q: string) => el.querySelector<T>(q)!, test = process.env.NODE_ENV === "production" ? null : new URLSearchParams(location.search);
-      const made = createCat({ root: el, canvas: find("canvas"), touch: find(".cat-touch"), say: find(".cat-say"), letters: letters.current!, home: el.closest<HTMLElement>(".home")! }, rules, still, test?.has("seed") ? +test.get("seed")! : undefined, test?.get("cat") ?? undefined);
-      cat.current = made; if (test) (window as unknown as { __cat: unknown }).__cat = made.test;
+      const el = root.current;
+      if (gone || !el) return;
+      cat = createCat({
+        root: el,
+        canvas: el.querySelector("canvas")!,
+        touch: el.querySelector(".cat-touch")!,
+        say: el.querySelector(".cat-say")!,
+        letters: letters.current!,
+        home: el.closest<HTMLElement>(".home")!,
+      }, rules, still, test?.has("seed") ? Number(test.get("seed")) : undefined, test?.get("cat") ?? undefined);
+      if (test) (window as DebugWindow).__cat = cat.test;
     });
-    return () => { gone = true; cat.current?.stop(); cat.current = null; };
-  }, [here, still, rules]);
+    return () => {
+      gone = true;
+      cat?.stop();
+      if (test) delete (window as DebugWindow).__cat;
+    };
+  }, [ready, phone, still, rules]);
 
+  if (phone) return null;
   return (
     <>
       <div className="cat" ref={root} aria-hidden="true">

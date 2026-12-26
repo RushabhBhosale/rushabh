@@ -1,10 +1,10 @@
-.assist { position: fixed; z-index: 40; right: clamp(0.9rem, 2vw, 1.75rem); bottom: clamp(0.9rem, 2vw, 1.75rem); display: grid; justify-items: end; gap: 0.75rem; pointer-events: none; }
+.assist { position: fixed; z-index: 40; right: max(0.75rem, env(safe-area-inset-right)); bottom: max(0.9rem, env(safe-area-inset-bottom)); display: grid; justify-items: end; gap: 0.75rem; pointer-events: none; }
 .assist > * { pointer-events: auto; }
 .assist__dock { display: flex; gap: 0.55rem; }
-.assist__open, .assist__wa { display: inline-flex; align-items: center; gap: 0.55rem; height: 3.4rem; border: 0; border-radius: 99px; font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 1px 2px rgb(10 20 30 / 0.2), 0 10px 28px rgb(10 20 30 / 0.2); }
-.assist__open { padding: 0 1.35rem 0 1.15rem; background: #fff; color: var(--ink); }
+.assist__open, .assist__wa { display: inline-flex; align-items: center; gap: 0.55rem; height: 3rem; border: 0; border-radius: 99px; font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 1px 2px rgb(10 20 30 / 0.2), 0 10px 28px rgb(10 20 30 / 0.2); }
+.assist__open { padding: 0; justify-content: center; width: 3rem; background: #fff; color: var(--ink); }
 .assist__open:hover { background: var(--soft); }
-.assist__wa { justify-content: center; width: 3.4rem; background: var(--wa); color: #fff; font-size: 1.3rem; }
+.assist__wa { justify-content: center; width: 3rem; background: var(--wa); color: #fff; font-size: 1.3rem; }
 .assist__wa:hover { background: var(--wa-deep); }
 .assist__panel { display: grid; grid-template-rows: auto 1fr auto; width: min(25rem, calc(100vw - 1.8rem)); height: min(37rem, calc(100dvh - 7.5rem)); overflow: hidden; border-radius: var(--radius); background: #fff; color: var(--ink); box-shadow: 0 2px 6px rgb(10 20 30 / 0.12), 0 24px 70px rgb(10 20 30 / 0.28); outline: 0; }
 .assist__head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0.9rem 1rem 1.25rem; background: var(--ink); color: #fff; }
@@ -31,3 +31,13 @@
   .assist__panel { animation: assist-in 0.22s cubic-bezier(0.2, 0.8, 0.3, 1); transform-origin: 90% 100%; }
   @keyframes assist-in { from { opacity: 0; transform: translateY(14px) scale(0.98); } }
 }
+
+/* Wide layouts have a gutter for the two icons. On narrow layouts they
+   share one row. A full screen of controls leaves the dock in the footer. */
+@media (min-width: 1280px) {
+  .assist:not(.is-open) .assist__dock { flex-direction: column; }
+}
+.assist.at-footer:not(.is-open) { position: absolute; }
+.assist.is-open .assist__dock { transform: none !important; }
+.assist__foot { padding-bottom: env(safe-area-inset-bottom); }
+@media print { .assist { display: none; } }

@@ -29,7 +29,7 @@ export default function Page() {
           <h1><span className="b-name"><span>Rushabh</span> <span>Bhosale</span></span> <span className="b-role">Freelance software developer</span></h1>
           <div className="b-intro">
             <p className="b-lead">{intro}</p>
-            <div className="b-actions"><a className="b-btn" href="#work">View my work</a></div>
+            <div className="b-actions"><Link className="b-btn" href="#work">View my work</Link></div>
           </div>
           <div className="b-group">
             <div className="is-ledge"><i /><Website /><Image className="is-shadow" src="/rushabh-suit-shade.webp" alt="" width={500} height={500} unoptimized loading="eager" /></div>

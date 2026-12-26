@@ -137,7 +137,7 @@
   .b-ask { grid-template-columns: 1fr 1.7fr; }
   .b-write { grid-template-columns: 1fr 1fr; } .b-draft { display: flex; flex-direction: column; } .b-bubble { flex: 1; }
 }
-@media (min-width: 1500px) { .b-end > div { padding-bottom: 1.6rem; } }
+
 @media (min-width: 1000px) and (max-width: 1140px) { .b-intro .b-actions { flex-wrap: nowrap; gap: 1rem; white-space: nowrap; } .b-intro .b-btn { padding-inline: 1.1rem; font-size: 0.98rem; } }
 @media (max-width: 999px) {
   .b-screen { --h: 23rem; } .b-screen > .s-app { padding-top: 2em; } :is(.b-try, .b-picks) fieldset span { padding: 0.66rem 0.98rem; font-size: 1.05rem; } :is(.b-try, .b-picks) fieldset { gap: 0.4rem; }
@@ -159,11 +159,6 @@
   .b-names > li { opacity: 0; transition: opacity 0.35s; } .b-names > li.is-in { opacity: 1; }
   .b-names > li::before { scale: 0 1; transition: scale 0.45s 0.05s; } .b-names > li.is-in::before { scale: 1; }
 }
-@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: scroll()) {
-  .home .assist:not(.is-open) .assist__open { max-width: 12rem; overflow: hidden; white-space: nowrap; animation: b-tuck linear both; animation-timeline: scroll(root); animation-range: 160px 380px; } .home .assist__open svg { flex: none; }
-  @keyframes b-tuck { to { max-width: 3.4rem; padding-inline: 1.05rem; gap: 1.6rem; } }
-} }
-
 /* Six services on one screen. Each sample is cropped to its most telling part and scales with --h, the height of a sample. */
 .b-build { --h: 13rem; } .home .b-build .b-screen { --h: inherit; height: var(--h); font-size: calc(var(--h) / 17.2); } .b-build__head { display: grid; gap: 1.1rem 3vw; margin-bottom: clamp(1.2rem, 3.2svh, 2.2rem); } .home .b-build .b-try { gap: 0.8rem 2vw; margin: 0; } .home .b-build__head :is(legend) { margin-bottom: 0.5rem; } .b-build .b-called input { margin-top: 0.5rem; }
 .home .b-build .b-services { grid-template-columns: repeat(3, 1fr); gap: clamp(1.1rem, 2.8svh, 2rem) clamp(1.2rem, 2.4vw, 2.6rem); } .b-build .b-services li { position: relative; } .home .b-build .b-services h3 { margin-top: 0.75rem; font-size: clamp(1.3rem, 1.75vw, 1.8rem); } .b-build .b-services h3 a::after { content: ""; position: absolute; inset: 0; } .home .b-build .b-services li > p { margin-top: 0.15rem; font-size: 1.05rem; line-height: 1.4; }
@@ -219,11 +214,5 @@
   .b-names { isolation: isolate; } .b-names.is-ready .b-tile { transition: translate 0.75s cubic-bezier(0.3, 0.85, 0.3, 1); } .b-names.is-ready :is(h3, p) { transition: opacity 0.45s 0.2s; }
   .b-names.is-stepped .b-tile { translate: 0 var(--from, 0); } .b-names.is-stepped > li:not(.is-here) :is(h3, p) { opacity: 0; }
 }
-/* On phones the question button is an icon from the start, so it never covers the words */
-@media (max-width: 699px) { .home .assist:not(.is-open) .assist__open { max-width: 3.4rem; padding-inline: 1.05rem; gap: 1.6rem; overflow: hidden; white-space: nowrap; animation: none; } .home .assist__open svg { flex: none; } }
-/* In the first view of the homepage only WhatsApp floats beside the words; the question button joins it on scroll */
-@media (max-width: 699px) and (prefers-reduced-motion: no-preference) { @supports (animation-timeline: scroll()) {
-  .home:has(.b-hero) .assist:not(.is-open) .assist__open { animation: b-join linear both; animation-timeline: scroll(root); animation-range: 60px 160px; } @keyframes b-join { from { visibility: hidden; opacity: 0; } to { visibility: visible; opacity: 1; } }
-} }
 /* Small laptops: the shorter texts keep the third one clear of the fifth name */
 @media (min-width: 1080px) and (max-width: 1239px) { .b-names p span { display: none; } }
