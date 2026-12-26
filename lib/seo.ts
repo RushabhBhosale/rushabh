@@ -4,9 +4,10 @@ import { contact, intro, services, site } from "./content";
 /** Search engines may only list the site on its real address, never a preview. */
 export const live = process.env.VERCEL_ENV === "production";
 
-/** Title, description, one canonical address and a share picture for every page. */
+/** Title, description, one canonical address and a share picture for every page.
+ *  Raise v when the pictures change: LinkedIn and WhatsApp keep the old one for as long as its address stays the same. */
 export function meta({ title, description, path, type = "website", date, updated }: { title: string; description: string; path: string; type?: "website" | "article"; date?: string; updated?: string }): Metadata {
-  const url = path === "/" ? site : site + path, image = { url: `${site}/og${path === "/" ? "/home" : path}`, width: 1200, height: 630, alt: title };
+  const url = path === "/" ? site : site + path, image = { url: `${site}/og${path === "/" ? "/home" : path}?v=2`, width: 1200, height: 630, alt: title };
   return {
     title, description, alternates: { canonical: url }, twitter: { card: "summary_large_image", title, description, images: [image.url] },
     openGraph: { title, description, url, siteName: "RushabhBuilds", locale: "en_IN", images: [image], ...(type === "article" ? { type, publishedTime: date, modifiedTime: updated ?? date, authors: ["Rushabh Bhosale"] } : { type }) },
