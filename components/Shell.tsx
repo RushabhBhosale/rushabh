@@ -5,8 +5,9 @@ import type { ReactNode } from "react";
 import { Assist } from "./Assist";
 import { Glide } from "./Glide";
 import { Message } from "./home/Message";
-import { Menu, Nav } from "./Menu";
+import { Header } from "./Menu";
 import { contact, links, services } from "@/lib/content";
+import { findCase } from "@/lib/projects";
 import { person, website } from "@/lib/seo";
 import "./home/home.css";
 import "./pages.css";
@@ -16,18 +17,16 @@ const geist = Geist({ subsets: ["latin"], variable: "--geist" });
 /** My own lettering, with the code signs inside the letters. Only for my name. */
 const lettering = localFont({ src: "./rb-embedded-display.woff2", weight: "750", variable: "--lettering", adjustFontFallback: false });
 
+/** The projects in the menu, in the order of the homepage */
+const top = ["hr-platform", "rajesh-renewed", "animesparks", "healthnovo", "wayfare", "activex"].map(findCase).map(({ slug, name, kind }) => ({ slug, name, short: kind }));
+
 /** What every page shares: header, closing message, footer, quick answers and the facts for search engines. */
 export function Shell({ children, graph = [], need, write = true }: { children: ReactNode; graph?: object[]; need?: string; write?: boolean }) {
   const facts = JSON.stringify({ "@context": "https://schema.org", "@graph": [website, person, ...graph] }).replaceAll("<", "\\u003c");
   return (
     <div className={`home ${archivo.variable} ${geist.variable} ${lettering.variable}`}>
       <a className="skip" href="#main">Skip to content</a>
-      <header className="b-head b-wrap">
-        <Link href="/">RushabhBuilds</Link>
-        <Nav />
-        <Link className="b-link" href="/contact">Discuss your project</Link>
-        <Menu />
-      </header>
+      <Header services={services.map(({ slug, name, short }) => ({ slug, name, short }))} projects={top} />
       <main id="main">{children}</main>
       <div className="b-end" id="contact">
         <div className="b-wrap">

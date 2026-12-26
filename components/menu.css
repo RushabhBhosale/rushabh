@@ -1,0 +1,28 @@
+/* The bar at the top: quiet, and part of the hero below it. It goes away with the page. --head is the room it takes at the top of a page. */
+.home { --head: 4.8rem; }
+.b-head { position: relative; z-index: 30; height: var(--head); }
+.n-bar { height: 100%; border-bottom: 1px solid transparent; transition: background 0.2s; } .is-open .n-bar { background: #fff; border-color: var(--line); }
+.n-row { display: flex; align-items: center; gap: 1.6rem; height: 100%; font-size: 1.04rem; font-weight: 500; } .b-head a { text-decoration: none; }
+.n-name { margin-right: auto; padding-block: 0.5rem; font-size: 1.2rem; font-weight: 600; letter-spacing: -0.02em; transition: opacity 0.2s, visibility 0s; } .is-nameless:not(.is-open) .n-name { opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0s 0.2s; }
+.n-links > ul { display: flex; gap: 0.4rem; } .n-links > ul > li { position: relative; display: flex; align-items: center; } .n-links > ul > li > a { padding: 0.6rem 0.65rem; } .n-links > ul > li:has(button) > a { padding-right: 0.15rem; }
+.n-links > ul > li > a:is(:hover, [aria-current]) { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.4em; }
+.n-links button { display: grid; place-items: center; width: 1.7rem; height: 2.5rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; } .n-links svg { width: 0.8rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: rotate 0.2s; } .n-links [aria-expanded="true"] svg { rotate: 180deg; }
+.n-go { padding: 0.42rem 1.05rem; border-radius: 99px; box-shadow: inset 0 0 0 1.5px var(--ink); white-space: nowrap; transition: background 0.15s, color 0.15s; } .n-go:hover { background: var(--ink); color: #fff; }
+.n-menu { display: none; align-items: center; gap: 0.6rem; height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 1.08rem; cursor: pointer; }
+.n-menu i { position: relative; width: 1.2rem; height: 0.5rem; } .n-menu i::before, .n-menu i::after { content: ""; position: absolute; left: 0; right: 0; height: 1.75px; background: currentColor; transition: translate 0.2s, rotate 0.2s; } .n-menu i::before { top: 0; } .n-menu i::after { bottom: 0; }
+.n-menu[aria-expanded="true"] i::before { translate: 0 calc(0.25rem - 0.9px); rotate: 45deg; } .n-menu[aria-expanded="true"] i::after { translate: 0 calc(-0.25rem + 0.9px); rotate: -45deg; }
+
+/* A small list under its link. The see-through strip above it keeps it open while the mouse is on its way. */
+.n-list { position: absolute; top: 100%; left: -0.5rem; padding-top: 0.45rem; } .n-list > ul { width: 19.5rem; padding: 0.4rem; border-radius: var(--radius); background: #fff; box-shadow: 0 1px 2px rgb(42 26 18 / 0.12), 0 14px 36px rgb(42 26 18 / 0.16); }
+.n-list a { display: flex; align-items: center; gap: 0.85rem; padding: 0.55rem 0.7rem; border-radius: 0.5rem; } .n-list a:is(:hover, [aria-current]) { background: var(--soft); } .n-list span { color: var(--quiet); font-size: 0.92rem; font-weight: 400; line-height: 1.35; } .n-list b { display: block; color: var(--ink); font-size: 1.04rem; font-weight: 550; }
+.n-list img { flex: none; width: 4rem; height: 2.75rem; border-radius: 0.3rem; object-fit: cover; object-position: 50% 0; }
+
+/* Phones and tablets */
+.n-all { position: absolute; top: 100%; left: 0; right: 0; background: #fff; box-shadow: 0 18px 36px rgb(42 26 18 / 0.14); }
+.n-all li + li { border-top: 1px solid var(--line); } .n-all li a { display: block; padding: 0.85rem 0; font-size: 1.25rem; font-weight: 500; } .n-all li a[aria-current] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.35em; } .n-all .b-btn { display: flex; min-height: 3.3rem; margin-block: 0.7rem 1.3rem; }
+
+@media (max-width: 960px) { .n-links, .n-go { display: none; } .n-menu { display: flex; } }
+@media (max-width: 699px) { .home { --head: 4.2rem; } }
+@media (prefers-reduced-motion: no-preference) { .n-list > ul, .n-all { animation: n-in 0.18s ease-out; } @keyframes n-in { from { opacity: 0; translate: 0 -0.3rem; } } }
+@media (prefers-reduced-motion: reduce) { .b-head, .b-head * { transition: none !important; } }
+@media print { .n-links, .n-go, .n-menu { display: none; } }

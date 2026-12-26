@@ -18,12 +18,8 @@
 .b-btn--wa { background: var(--wa); } .b-btn--wa:hover { background: var(--wa-deep); }
 .b-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1.8rem; }
 
-.b-head { position: relative; z-index: 5; display: flex; align-items: center; gap: 1.8rem; height: 5.2rem; }
-.b-head > a { font-weight: 600; text-decoration: none; } .b-head > a:first-child { margin-right: auto; font-size: 1.25rem; letter-spacing: -0.02em; }
-.b-head > nav { display: flex; gap: 1.8rem; } .b-head > nav a { padding-block: 0.6rem; font-weight: 500; text-decoration: none; } .b-head > nav a:is(:hover, [aria-current]) { text-decoration: underline; text-underline-offset: 0.35em; text-decoration-thickness: 2px; }
-
 /* The hero is one picture: I stand between my two names, with my arm on something I built. All of it is measured from the width of the row. */
-.b-hero { container-type: inline-size; overflow: clip; margin-top: -5.2rem; padding-top: 5.2rem; background: var(--hero); } .b-hero > div { --row: calc(min(100cqw, 104rem) - 2 * var(--pad)); position: relative; }
+.b-hero { container-type: inline-size; overflow: clip; margin-top: calc(var(--head) * -1); padding-top: var(--head); background: var(--hero); } .b-hero > div { --row: calc(min(100cqw, 104rem) - 2 * var(--pad)); position: relative; }
 .b-name { display: flex; justify-content: space-between; margin-inline: -0.02em; font: 750 calc(var(--row) * 0.08)/0.95 var(--lettering), var(--archivo), sans-serif; font-variant-ligatures: discretionary-ligatures; letter-spacing: 0; white-space: nowrap; }
 .home .b-role { display: block; line-height: 0.9; letter-spacing: -0.005em; text-wrap: balance; }
 .b-lead { max-width: 31rem; font-size: clamp(1.15rem, 1.4vw, 1.35rem); line-height: 1.5; }
@@ -143,7 +139,6 @@
 }
 @media (min-width: 1500px) { .b-end > div { padding-bottom: 1.6rem; } }
 @media (min-width: 1000px) and (max-width: 1140px) { .b-intro .b-actions { flex-wrap: nowrap; gap: 1rem; white-space: nowrap; } .b-intro .b-btn { padding-inline: 1.1rem; font-size: 0.98rem; } }
-@media (max-width: 1080px) { .b-head > nav, .b-head > a:nth-of-type(2) { display: none; } }
 @media (max-width: 999px) {
   .b-screen { --h: 23rem; } .b-screen > .s-app { padding-top: 2em; } :is(.b-try, .b-picks) fieldset span { padding: 0.66rem 0.98rem; font-size: 1.05rem; } :is(.b-try, .b-picks) fieldset { gap: 0.4rem; }
   .b-name { display: block; font-size: min(var(--row) / 4.66, 9rem); line-height: 0.86; } .b-name > span { display: block; } .home .b-role { margin-top: 1.1rem; font-size: clamp(1.7rem, 7.2vw, 3rem); } .b-intro { margin-top: 0.8rem; } .b-intro .b-actions { margin-top: 1.3rem; }
@@ -194,10 +189,10 @@
 
 /* Phones have their own composition: a poster, then short sections */
 @media (max-width: 699px) {
-  .home { font-size: 1.06rem; } .b-head { height: 4.4rem; } .home h2 { font-size: clamp(2.6rem, 12vw, 3.4rem); } .home h3 { font-size: 1.35rem; } .b-title { gap: 0.7rem; margin-bottom: 1.6rem; } .b-title p { font-size: 1.1rem; }
+  .home { font-size: 1.06rem; } .home h2 { font-size: clamp(2.6rem, 12vw, 3.4rem); } .home h3 { font-size: 1.35rem; } .b-title { gap: 0.7rem; margin-bottom: 1.6rem; } .b-title p { font-size: 1.1rem; }
 
   /* The photo in a rounded card, then my name, the role set to the same width, and the buttons. --h is the height of the card. */
-  .b-hero { margin-top: -4.4rem; padding: 4.25rem 0 1.9rem; } .b-hero > div { display: flex; flex-direction: column; }
+  .b-hero { margin-top: calc(var(--head) * -1); padding: calc(var(--head) - 0.2rem) 0 1.9rem; } .b-hero > div { display: flex; flex-direction: column; }
   .b-group { --h: clamp(9rem, calc(100svh - 14rem - var(--row) * 0.5), var(--row) * 0.98); width: 100%; height: var(--h); } .b-group > :not(.is-card) { display: none; }
   .b-group .is-card { display: block; inset: 0; overflow: hidden; border-radius: 0.9rem; background: var(--l3); } .is-card img { display: block; width: 131%; max-width: none; height: auto; margin-top: -3%; filter: grayscale(1) contrast(1.08); }
   .b-hero h1 { order: 1; margin-top: 1.15rem; } .b-name { margin-left: 0; font-size: calc(var(--row) / 4.66); line-height: 0.86; } .home .b-role { margin-top: 0.3rem; font-size: calc(var(--row) / 12.72); white-space: nowrap; }
