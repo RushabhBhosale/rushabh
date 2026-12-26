@@ -28,5 +28,4 @@ export const homepage: Rules = {
   kinds: ".b-services input[type=radio], #services input[type=radio]",
   called: ".b-called input",
   when: ".b-picks input[type=radio]",
-  button: ".b-end footer > p",
 };

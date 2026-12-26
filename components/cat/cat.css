@@ -15,6 +15,4 @@
 .cat-sign::after { content: ""; position: absolute; z-index: -1; left: calc(50% - 1.5px); top: 100%; width: 3px; height: 20px; background: var(--ink); } .is-signing .cat-sign { opacity: 1; scale: 1; translate: -50% 0; rotate: calc(var(--way, 1) * 5deg); }
 /* Letters that move: the real one is made see-through, and a copy of it is drawn in the same place */
 .cat-letters { position: absolute; z-index: 3; left: 0; top: 0; width: 0; height: 0; pointer-events: none; user-select: none; -webkit-user-select: none; } .cat-letters i { position: absolute; white-space: pre; will-change: transform; }
-/* In the footer: stops it, or wakes it */
-.cat-off { padding: 0.3rem 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; white-space: nowrap; cursor: pointer; }
-@media print { .cat-letters, .cat-off { display: none; } }
+@media print { .cat-letters { display: none; } }
